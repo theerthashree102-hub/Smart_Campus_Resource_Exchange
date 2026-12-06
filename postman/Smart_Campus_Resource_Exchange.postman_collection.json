@@ -1,0 +1,159 @@
+{
+  "info": {
+    "_postman_id": "8c8b9e31-93d4-4b10-9f6a-7eaa1b9d2f41",
+    "name": "Smart Campus Resource Exchange",
+    "description": "CRUD API: GET, POST, PUT, PATCH and DELETE. Create an item first and copy its _id into the collection variable itemId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "itemId",
+      "value": "PASTE_CREATED_ITEM_ID_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "GET - Get all items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "GET - Search/filter items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items?search=calculator&category=Electronics",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "calculator"
+            },
+            {
+              "key": "category",
+              "value": "Electronics"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST - Create item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Scientific Calculator\",\n  \"description\": \"Casio scientific calculator in good working condition. Pickup from the library entrance.\",\n  \"category\": \"Electronics\",\n  \"condition\": \"Good\",\n  \"exchangeType\": \"Lend\",\n  \"ownerName\": \"Asha\",\n  \"contactEmail\": \"asha@example.com\",\n  \"available\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/items"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  const data = pm.response.json();",
+              "  if (data.item && data.item._id) pm.collectionVariables.set('itemId', data.item._id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET - Get one item",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "PUT - Replace item (send all required fields)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Scientific Calculator - Updated\",\n  \"description\": \"Updated description. Available for borrowing this week.\",\n  \"category\": \"Electronics\",\n  \"condition\": \"Good\",\n  \"exchangeType\": \"Lend\",\n  \"ownerName\": \"Asha\",\n  \"contactEmail\": \"asha@example.com\",\n  \"available\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "PATCH - Partially update availability",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"available\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "DELETE - Delete item",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/items/{{itemId}}"
+      }
+    }
+  ]
+}
